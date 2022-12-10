@@ -6,14 +6,14 @@
   "scripts": {
     "test": "jest --config=jest.config.json --coverage",
     "test:f": "jest --config=jest.config.json",
-    "dev": "webpack-dev-server --mode development --open --hot --config webpack.config.js",
+    "dev": "node init && webpack-dev-server --mode development --open --hot --config webpack.config.js",
     "lint": "eslint ./src",
     "clean": "rimraf dist/*",
     "dist": "npm run clean && webpack --progress --bail --env dist -p",
     "deploy": "npm run dist && gh-pages -d dist",
-    "start": "node server",
+    "start": "node init && node server",
     "heroku-postbuild": "npm install && npm run dist",
-    "build": "npm run clean && webpack --mode production --config webpack.config.js"
+    "build": "node init && npm run clean && webpack --mode production --config webpack.config.js"
   },
   "author": "Jason Chang",
   "license": "ISC",
@@ -24,7 +24,7 @@
     "axios": "^0.19.0",
     "bizcharts": "^3.5.8",
     "cors": "^2.8.5",
-    "express": "^4.17.1",
+    "express": "^4.17.3",
     "mobx": "^5.5.0",
     "mobx-react": "^5.2.8",
     "react": "^16.5.1",
